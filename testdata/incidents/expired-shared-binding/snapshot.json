@@ -1,0 +1,136 @@
+{
+  "id": "incident-expired-shared-binding",
+  "host": "prod-iis-01",
+  "collected_at": "2026-11-30T10:00:00Z",
+  "certificates": [
+    {
+      "sha256": "dead0001dead0001dead0001dead0001",
+      "sha1_thumbprint": "DEAD0001",
+      "subject": "CN=*.example.com",
+      "issuer": "Sectigo",
+      "san_dns_names": ["*.example.com", "example.com"],
+      "not_before": "2025-10-01T00:00:00Z",
+      "not_after": "2026-10-01T00:00:00Z",
+      "has_private_key": true,
+      "key_status": "accessible",
+      "stores": ["WebHosting"],
+      "validity": "expired",
+      "deployment": "bound"
+    },
+    {
+      "sha256": "beef0001beef0001beef0001beef0001",
+      "sha1_thumbprint": "BEEF0001",
+      "subject": "CN=app.example.com",
+      "issuer": "Let's Encrypt",
+      "san_dns_names": ["app.example.com"],
+      "not_before": "2026-11-01T00:00:00Z",
+      "not_after": "2027-01-30T00:00:00Z",
+      "has_private_key": true,
+      "key_status": "accessible",
+      "stores": ["WebHosting"],
+      "validity": "valid",
+      "deployment": "bound"
+    },
+    {
+      "sha256": "aaaabbbbaaaabbbbaaaabbbbaaaabbbb",
+      "sha1_thumbprint": "AAAABBBB",
+      "subject": "CN=*.example.com",
+      "issuer": "Let's Encrypt",
+      "san_dns_names": ["*.example.com", "example.com"],
+      "not_before": "2026-11-15T00:00:00Z",
+      "not_after": "2027-02-13T00:00:00Z",
+      "has_private_key": true,
+      "key_status": "accessible",
+      "stores": ["WebHosting"],
+      "validity": "valid",
+      "deployment": "unbound"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "httpsys-exact-203-0-113-10",
+      "kind": "exact_ip",
+      "ip_address": "203.0.113.10",
+      "port": 443,
+      "cert_sha1": "DEAD0001",
+      "cert_store": "WebHosting"
+    },
+    {
+      "id": "httpsys-sni-app",
+      "kind": "sni",
+      "port": 443,
+      "hostname": "app.example.com",
+      "cert_sha1": "BEEF0001",
+      "cert_store": "WebHosting"
+    }
+  ],
+  "websites": [
+    {
+      "site_id": 69,
+      "name": "AppSite",
+      "state": "Started",
+      "protocol": "HTTPS",
+      "address": "*",
+      "port": 443,
+      "hostname": "app.example.com",
+      "ssl_flags": 1,
+      "cert_sha1": "BEEF0001",
+      "cert_store": "WebHosting"
+    }
+  ],
+  "observations": [
+    {
+      "probe_id": "local-loopback",
+      "timestamp": "2026-11-30T10:00:00Z",
+      "origin": "local",
+      "hostname": "app.example.com",
+      "destination_ip": "127.0.0.1",
+      "port": 443,
+      "sni": "app.example.com",
+      "leaf_fingerprint": "beef0001beef0001beef0001beef0001",
+      "validation_ok": true
+    },
+    {
+      "probe_id": "external-prod-ip",
+      "timestamp": "2026-11-30T10:00:00Z",
+      "origin": "external-probe",
+      "hostname": "app.example.com",
+      "destination_ip": "203.0.113.10",
+      "port": 443,
+      "sni": "app.example.com",
+      "leaf_fingerprint": "dead0001dead0001dead0001dead0001",
+      "validation_ok": false,
+      "validation_error": "x509: certificate has expired or is not yet valid"
+    }
+  ],
+  "renewals": [
+    {
+      "id": "ren-wild-1",
+      "name": "Wildcard manual DNS",
+      "provider": "win-acme",
+      "enabled": false,
+      "source_plugin": "Manual",
+      "validation_plugin": "Manual",
+      "store_plugin": "CertificateStore",
+      "install_plugin": "Null",
+      "hostnames": ["*.example.com", "example.com"]
+    },
+    {
+      "id": "ren-app-2",
+      "name": "All subdomains",
+      "provider": "win-acme",
+      "enabled": true,
+      "source_plugin": "IIS",
+      "validation_plugin": "SelfHosting",
+      "store_plugin": "CertificateStore",
+      "install_plugin": "IIS",
+      "hostnames": ["*.example.com", "app.example.com"]
+    }
+  ],
+  "collection_status": {
+    "certstore": {"status": "SUCCESS"},
+    "httpsys": {"status": "SUCCESS"},
+    "iis": {"status": "SUCCESS"},
+    "winacme": {"status": "SUCCESS"}
+  }
+}

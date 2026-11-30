@@ -1,0 +1,75 @@
+server:
+  name: production-iis
+  platform: windows
+  timezone: UTC
+
+discovery:
+  windows_certificate_stores:
+    - My
+    - WebHosting
+    - Root
+    - CA
+
+  iis: true
+  httpsys: true
+  winacme: true
+  services: true
+  portproxy: true
+
+domains:
+  - example.com
+  - "*.example.com"
+
+monitoring:
+  tls_interval: 60s
+  bindings_interval: 300s
+  inventory_interval: 900s
+  renewal_interval: 900s
+
+  workers: 8
+  timeout: 10s
+
+  expiration:
+    warning_days: 30
+    high_days: 14
+    critical_days: 7
+
+probes:
+  local_interfaces: true
+  public_endpoints: true
+  ipv4: true
+  ipv6: true
+  test_without_sni: true
+  test_tls12: true
+  test_tls13: true
+
+winacme:
+  enabled: true
+  directory: 'C:\ProgramData\win-acme'
+  acme_endpoint: https://acme-v02.api.letsencrypt.org/
+
+remediation:
+  mode: approval_required
+  require_backup: true
+  require_live_state_validation: true
+  preserve_tls_policies: true
+  require_external_verification: true
+
+  allow_binding_deletion: false
+  allow_certificate_revocation: false
+  allow_root_store_mutation: false
+  allow_service_restart: false
+  allow_bulk_sni_migration: false
+
+cleanup:
+  require_verified_recovery: true
+  preserve_private_keys: true
+  protect_system_certificates: true
+
+storage:
+  database: certops.db
+
+logging:
+  level: info
+  format: json
+  redact_secrets: true

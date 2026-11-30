@@ -1,0 +1,23 @@
+# Build outputs & local binaries
+/bin/
+*.exe
+*.test
+*.out
+
+# Local databases & lockfiles
+*.db
+*.db-shm
+*.db-wal
+*.db.lock
+
+# Generated reports & encrypted backups
+certops-report-*.txt
+/backups/
+*.certops.enc
+
+# Local configuration overrides (keep configs/certops.example.yaml)
+certops.yaml
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
